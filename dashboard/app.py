@@ -55,7 +55,8 @@ def load_data():
     return pd.read_csv(data_path)
 
 df = load_data()
-df.fillna(0, inplace=True)
+# Fill only numeric columns with 0, leave string columns as is
+df = df.fillna({col: 0 for col in df.select_dtypes(include=['number']).columns})
 
 # Parse date
 df['Date_Parsed'] = pd.to_datetime(df['Date'], format='mixed', dayfirst=True)
